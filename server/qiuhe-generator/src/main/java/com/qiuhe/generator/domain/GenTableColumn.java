@@ -1,7 +1,7 @@
 package com.qiuhe.generator.domain;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import jakarta.validation.constraints.NotBlank;
 import com.qiuhe.common.core.domain.BaseEntity;
@@ -12,8 +12,8 @@ import com.qiuhe.common.utils.StringUtils;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@EqualsAndHashCode(callSuper = false)
 public class GenTableColumn extends BaseEntity {
     private static final long serialVersionUID = 1L;
 

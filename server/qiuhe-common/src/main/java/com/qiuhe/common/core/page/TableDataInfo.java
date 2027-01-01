@@ -1,8 +1,8 @@
 package com.qiuhe.common.core.page;
 
-import lombok.Getter;
+import lombok.Data;
+import lombok.ToString;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.io.Serializable;
 import java.util.List;
@@ -12,8 +12,8 @@ import java.util.List;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@ToString(onlyExplicitlyIncluded = true)
 @NoArgsConstructor
 public class TableDataInfo implements Serializable {
     private static final long serialVersionUID = 1L;

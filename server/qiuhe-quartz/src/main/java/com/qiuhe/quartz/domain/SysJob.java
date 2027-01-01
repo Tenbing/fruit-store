@@ -1,7 +1,8 @@
 package com.qiuhe.quartz.domain;
 
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import lombok.Setter;
 
 import java.util.Date;
 import jakarta.validation.constraints.NotBlank;
@@ -21,8 +22,8 @@ import com.qiuhe.quartz.util.CronUtils;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@EqualsAndHashCode(callSuper = false)
 public class SysJob extends BaseEntity {
     private static final long serialVersionUID = 1L;
 

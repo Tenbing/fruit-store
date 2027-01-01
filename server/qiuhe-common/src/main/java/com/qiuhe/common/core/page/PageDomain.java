@@ -1,7 +1,6 @@
 package com.qiuhe.common.core.page;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
 
 import com.qiuhe.common.utils.StringUtils;
 
@@ -10,8 +9,7 @@ import com.qiuhe.common.utils.StringUtils;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
 public class PageDomain {
     /** 当前记录起始索引 */
     private Integer pageNum;

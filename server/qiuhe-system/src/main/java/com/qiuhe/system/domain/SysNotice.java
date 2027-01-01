@@ -1,6 +1,8 @@
 package com.qiuhe.system.domain;
 
 import lombok.AccessLevel;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -17,8 +19,8 @@ import com.qiuhe.common.xss.Xss;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@EqualsAndHashCode(callSuper = false)
 public class SysNotice extends BaseEntity {
     private static final long serialVersionUID = 1L;
 

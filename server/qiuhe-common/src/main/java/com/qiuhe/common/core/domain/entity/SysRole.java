@@ -1,8 +1,9 @@
 package com.qiuhe.common.core.domain.entity;
 
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import java.util.Set;
 import jakarta.validation.constraints.NotBlank;
@@ -20,8 +21,8 @@ import com.qiuhe.common.core.domain.BaseEntity;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@EqualsAndHashCode(callSuper = false)
 @NoArgsConstructor
 public class SysRole extends BaseEntity {
     private static final long serialVersionUID = 1L;

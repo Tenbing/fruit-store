@@ -1,7 +1,8 @@
 package com.qiuhe.system.domain;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.util.Date;
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -14,8 +15,9 @@ import com.qiuhe.common.core.domain.BaseEntity;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@EqualsAndHashCode(callSuper = false)
+@ToString(onlyExplicitlyIncluded = true)
 public class SysOperLog extends BaseEntity {
     private static final long serialVersionUID = 1L;
 

@@ -1,7 +1,7 @@
 package com.qiuhe.common.core.domain;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
+import lombok.ToString;
 
 import java.io.Serializable;
 import com.qiuhe.common.constant.HttpStatus;
@@ -11,8 +11,8 @@ import com.qiuhe.common.constant.HttpStatus;
  *
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@ToString(onlyExplicitlyIncluded = true)
 public class R<T> implements Serializable {
     private static final long serialVersionUID = 1L;
 

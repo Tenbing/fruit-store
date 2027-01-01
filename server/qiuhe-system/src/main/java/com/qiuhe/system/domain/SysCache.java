@@ -1,8 +1,8 @@
 package com.qiuhe.system.domain;
 
-import lombok.Getter;
+import lombok.Data;
+import lombok.ToString;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import com.qiuhe.common.utils.StringUtils;
 
@@ -11,8 +11,8 @@ import com.qiuhe.common.utils.StringUtils;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@ToString(onlyExplicitlyIncluded = true)
 @NoArgsConstructor
 public class SysCache {
     /** 缓存名称 */

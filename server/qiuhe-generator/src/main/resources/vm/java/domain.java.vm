@@ -5,8 +5,8 @@ import ${import};
 #end
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
@@ -32,8 +32,8 @@ import com.qiuhe.common.core.domain.TreeEntity;
 #elseif($table.tree)
 #set($Entity="TreeEntity")
 #end
-@Getter
-@Setter
+@Data
+@EqualsAndHashCode(callSuper = false)
 @TableName(value = "${tableName}", excludeProperty = {#foreach($field in $excludedFields)"$field"#if($foreach.hasNext), #end#end})
 public class ${ClassName} extends ${Entity} {
     private static final long serialVersionUID = 1L;

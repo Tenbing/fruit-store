@@ -1,8 +1,7 @@
 package com.qiuhe.system.domain.vo;
 
-import lombok.Getter;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 import com.qiuhe.common.utils.StringUtils;
 
@@ -11,8 +10,7 @@ import com.qiuhe.common.utils.StringUtils;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
 @NoArgsConstructor
 public class MetaVo {
     /**

@@ -1,7 +1,7 @@
 package com.qiuhe.quartz.domain;
 
-import lombok.Getter;
-import lombok.Setter;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.util.Date;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -15,8 +15,8 @@ import com.qiuhe.common.core.domain.BaseEntity;
  * 
  * @author Tenbing
  */
-@Getter
-@Setter
+@Data
+@EqualsAndHashCode(callSuper = false)
 public class SysJobLog extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
