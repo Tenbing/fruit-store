@@ -1,5 +1,7 @@
 package com.qiuhe.common.exception.file;
 
+import lombok.Getter;
+
 import java.io.PrintStream;
 import java.io.PrintWriter;
 
@@ -8,10 +10,12 @@ import java.io.PrintWriter;
  * 
  * @author Tenbing
  */
+@Getter
 public class FileUploadException extends Exception {
 
     private static final long serialVersionUID = 1L;
 
+    @Getter(onMethod_ = {@Override})
     private final Throwable cause;
 
     public FileUploadException() {
@@ -43,10 +47,5 @@ public class FileUploadException extends Exception {
             writer.println("Caused by:");
             cause.printStackTrace(writer);
         }
-    }
-
-    @Override
-    public Throwable getCause() {
-        return cause;
     }
 }

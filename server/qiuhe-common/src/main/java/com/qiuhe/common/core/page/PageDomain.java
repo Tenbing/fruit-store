@@ -1,5 +1,7 @@
 package com.qiuhe.common.core.page;
 
+import lombok.Data;
+
 import com.qiuhe.common.utils.StringUtils;
 
 /**
@@ -7,6 +9,7 @@ import com.qiuhe.common.utils.StringUtils;
  * 
  * @author Tenbing
  */
+@Data
 public class PageDomain {
     /** 当前记录起始索引 */
     private Integer pageNum;
@@ -30,34 +33,6 @@ public class PageDomain {
         return StringUtils.toUnderScoreCase(orderByColumn) + " " + isAsc;
     }
 
-    public Integer getPageNum() {
-        return pageNum;
-    }
-
-    public void setPageNum(Integer pageNum) {
-        this.pageNum = pageNum;
-    }
-
-    public Integer getPageSize() {
-        return pageSize;
-    }
-
-    public void setPageSize(Integer pageSize) {
-        this.pageSize = pageSize;
-    }
-
-    public String getOrderByColumn() {
-        return orderByColumn;
-    }
-
-    public void setOrderByColumn(String orderByColumn) {
-        this.orderByColumn = orderByColumn;
-    }
-
-    public String getIsAsc() {
-        return isAsc;
-    }
-
     public void setIsAsc(String isAsc) {
         if (StringUtils.isNotEmpty(isAsc)) {
             // 兼容前端排序类型
@@ -76,9 +51,5 @@ public class PageDomain {
             return Boolean.TRUE;
         }
         return reasonable;
-    }
-
-    public void setReasonable(Boolean reasonable) {
-        this.reasonable = reasonable;
     }
 }

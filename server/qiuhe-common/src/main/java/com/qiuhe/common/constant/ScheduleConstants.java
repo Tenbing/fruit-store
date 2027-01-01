@@ -1,5 +1,7 @@
 package com.qiuhe.common.constant;
 
+import lombok.Getter;
+
 /**
  * 任务调度通用常量
  * 
@@ -33,14 +35,12 @@ public class ScheduleConstants {
          */
         PAUSE("1");
 
+        @Getter
         private String value;
 
         private Status(String value) {
             this.value = value;
         }
 
-        public String getValue() {
-            return value;
-        }
     }
 }

@@ -7,6 +7,9 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import com.baomidou.mybatisplus.core.metadata.OrderItem;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.qiuhe.common.constant.HttpStatus;
@@ -41,6 +44,30 @@ public class BaseController {
                 setValue(DateUtils.parseDate(text));
             }
         });
+    }
+
+    /**
+     * 设置请求分页数据
+     */
+    protected <T> Page<T> buildPage() {
+        PageDomain request = TableSupport.buildPageRequest();
+        Page<T> page = new Page<>(Math.max(1, request.getPageNum()), Math.max(1, request.getPageSize()));
+        String sort = request.getOrderByColumn();
+        if (sort != null && sort.matches("[a-zA-Z_][a-zA-Z0-9_]*")) {
+            String column = StringUtils.toUnderScoreCase(sort);
+            page.addOrder("desc".equalsIgnoreCase(request.getIsAsc()) ? OrderItem.desc(column) : OrderItem.asc(column));
+        }
+        return page;
+    }
+
+    /**
+     * 响应请求分页数据
+     */
+    protected TableDataInfo getDataTable(IPage<?> page) {
+        TableDataInfo result = new TableDataInfo(page.getRecords(), page.getTotal());
+        result.setCode(HttpStatus.SUCCESS);
+        result.setMsg("查询成功");
+        return result;
     }
 
     /**

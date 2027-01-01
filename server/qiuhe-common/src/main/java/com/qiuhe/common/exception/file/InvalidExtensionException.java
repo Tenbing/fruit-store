@@ -1,5 +1,7 @@
 package com.qiuhe.common.exception.file;
 
+import lombok.Getter;
+
 import java.util.Arrays;
 
 /**
@@ -7,6 +9,7 @@ import java.util.Arrays;
  * 
  * @author Tenbing
  */
+@Getter
 public class InvalidExtensionException extends FileUploadException {
     private static final long serialVersionUID = 1L;
 
@@ -19,18 +22,6 @@ public class InvalidExtensionException extends FileUploadException {
         this.allowedExtension = allowedExtension;
         this.extension = extension;
         this.filename = filename;
-    }
-
-    public String[] getAllowedExtension() {
-        return allowedExtension;
-    }
-
-    public String getExtension() {
-        return extension;
-    }
-
-    public String getFilename() {
-        return filename;
     }
 
     public static class InvalidImageExtensionException extends InvalidExtensionException {

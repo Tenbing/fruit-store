@@ -1,5 +1,7 @@
 package com.qiuhe.framework.web.domain.server;
 
+import lombok.Setter;
+
 import com.qiuhe.common.utils.Arith;
 
 /**
@@ -11,40 +13,31 @@ public class Mem {
     /**
      * 内存总量
      */
-    private double total;
+    @Setter
+    private long total;
 
     /**
      * 已用内存
      */
-    private double used;
+    @Setter
+    private long used;
 
     /**
      * 剩余内存
      */
-    private double free;
+    @Setter
+    private long free;
 
     public double getTotal() {
         return Arith.div(total, (1024 * 1024 * 1024), 2);
-    }
-
-    public void setTotal(long total) {
-        this.total = total;
     }
 
     public double getUsed() {
         return Arith.div(used, (1024 * 1024 * 1024), 2);
     }
 
-    public void setUsed(long used) {
-        this.used = used;
-    }
-
     public double getFree() {
         return Arith.div(free, (1024 * 1024 * 1024), 2);
-    }
-
-    public void setFree(long free) {
-        this.free = free;
     }
 
     public double getUsage() {

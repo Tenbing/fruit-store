@@ -1,5 +1,7 @@
 package com.qiuhe.common.exception.base;
 
+import lombok.Getter;
+
 import com.qiuhe.common.utils.MessageUtils;
 import com.qiuhe.common.utils.StringUtils;
 
@@ -8,6 +10,7 @@ import com.qiuhe.common.utils.StringUtils;
  * 
  * @author Tenbing
  */
+@Getter
 public class BaseException extends RuntimeException {
     private static final long serialVersionUID = 1L;
 
@@ -64,21 +67,5 @@ public class BaseException extends RuntimeException {
             message = defaultMessage;
         }
         return message;
-    }
-
-    public String getModule() {
-        return module;
-    }
-
-    public String getCode() {
-        return code;
-    }
-
-    public Object[] getArgs() {
-        return args;
-    }
-
-    public String getDefaultMessage() {
-        return defaultMessage;
     }
 }

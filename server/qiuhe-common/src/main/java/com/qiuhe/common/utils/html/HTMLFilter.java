@@ -1,5 +1,7 @@
 package com.qiuhe.common.utils.html;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -94,6 +96,7 @@ public final class HTMLFilter {
      * flag determining whether to try to make tags when presented with "unbalanced" angle brackets (e.g. "<b text </b>"
      * becomes "<b> text </b>"). If set to false, unbalanced angle brackets will be html escaped.
      */
+    @Getter
     private final boolean alwaysMakeTags;
 
     /**
@@ -204,10 +207,6 @@ public final class HTMLFilter {
         // s = validateEntities(s);
 
         return s;
-    }
-
-    public boolean isAlwaysMakeTags() {
-        return alwaysMakeTags;
     }
 
     public boolean isStripComments() {

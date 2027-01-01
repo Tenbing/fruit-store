@@ -1,5 +1,9 @@
 package com.qiuhe.system.domain.vo;
 
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.Setter;
+
 import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 
@@ -9,6 +13,8 @@ import java.util.List;
  * @author Tenbing
  */
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
+@Getter
+@Setter
 public class RouterVo {
     /**
      * 路由名字
@@ -23,6 +29,7 @@ public class RouterVo {
     /**
      * 是否隐藏路由，当设置 true 的时候该路由不会再侧边栏出现
      */
+    @Getter(AccessLevel.NONE)
     private boolean hidden;
 
     /**
@@ -55,75 +62,7 @@ public class RouterVo {
      */
     private List<RouterVo> children;
 
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public String getPath() {
-        return path;
-    }
-
-    public void setPath(String path) {
-        this.path = path;
-    }
-
     public boolean getHidden() {
         return hidden;
-    }
-
-    public void setHidden(boolean hidden) {
-        this.hidden = hidden;
-    }
-
-    public String getRedirect() {
-        return redirect;
-    }
-
-    public void setRedirect(String redirect) {
-        this.redirect = redirect;
-    }
-
-    public String getComponent() {
-        return component;
-    }
-
-    public void setComponent(String component) {
-        this.component = component;
-    }
-
-    public String getQuery() {
-        return query;
-    }
-
-    public void setQuery(String query) {
-        this.query = query;
-    }
-
-    public Boolean getAlwaysShow() {
-        return alwaysShow;
-    }
-
-    public void setAlwaysShow(Boolean alwaysShow) {
-        this.alwaysShow = alwaysShow;
-    }
-
-    public MetaVo getMeta() {
-        return meta;
-    }
-
-    public void setMeta(MetaVo meta) {
-        this.meta = meta;
-    }
-
-    public List<RouterVo> getChildren() {
-        return children;
-    }
-
-    public void setChildren(List<RouterVo> children) {
-        this.children = children;
     }
 }
