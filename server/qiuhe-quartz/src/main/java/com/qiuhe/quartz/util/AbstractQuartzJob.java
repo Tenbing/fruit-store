@@ -3,8 +3,7 @@ package com.qiuhe.quartz.util;
 import java.util.Date;
 import org.quartz.Job;
 import org.quartz.JobExecutionContext;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import com.qiuhe.common.constant.Constants;
 import com.qiuhe.common.constant.ScheduleConstants;
 import com.qiuhe.common.utils.ExceptionUtil;
@@ -20,8 +19,8 @@ import com.qiuhe.quartz.service.ISysJobLogService;
  *
  * @author Tenbing
  */
+@Slf4j
 public abstract class AbstractQuartzJob implements Job {
-    private static final Logger log = LoggerFactory.getLogger(AbstractQuartzJob.class);
 
     /**
      * 线程本地变量

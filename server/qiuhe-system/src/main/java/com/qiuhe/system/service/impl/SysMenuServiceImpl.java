@@ -9,8 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -36,8 +35,8 @@ import com.qiuhe.system.service.ISysMenuService;
  * @author Tenbing
  */
 @Service
+@Slf4j
 public class SysMenuServiceImpl implements ISysMenuService {
-    private static final Logger log = LoggerFactory.getLogger(SysMenuServiceImpl.class);
 
     public static final String PREMISSION_STRING = "perms[\"{0}\"]";
 
