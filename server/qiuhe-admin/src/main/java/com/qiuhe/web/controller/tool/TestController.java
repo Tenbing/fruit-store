@@ -1,5 +1,10 @@
 package com.qiuhe.web.controller.tool;
 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -92,6 +97,10 @@ public class TestController extends BaseController {
 }
 
 @Schema(description = "用户实体")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 class UserEntity {
     @Schema(title = "用户ID")
     private Integer userId;
@@ -105,46 +114,13 @@ class UserEntity {
     @Schema(title = "用户手机")
     private String mobile;
     
-    public UserEntity() {
-        
-    }
     
-    public UserEntity(Integer userId, String username, String password, String mobile) {
-        this.userId = userId;
-        this.username = username;
-        this.password = password;
-        this.mobile = mobile;
-    }
     
-    public Integer getUserId() {
-        return userId;
-    }
     
-    public void setUserId(Integer userId) {
-        this.userId = userId;
-    }
     
-    public String getUsername() {
-        return username;
-    }
     
-    public void setUsername(String username) {
-        this.username = username;
-    }
     
-    public String getPassword() {
-        return password;
-    }
     
-    public void setPassword(String password) {
-        this.password = password;
-    }
     
-    public String getMobile() {
-        return mobile;
-    }
     
-    public void setMobile(String mobile) {
-        this.mobile = mobile;
-    }
 }

@@ -1,5 +1,8 @@
 package com.qiuhe.common.utils.file;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
@@ -36,15 +39,9 @@ public class FileUploadUtils {
     /**
      * 默认上传的地址
      */
+    @Getter
+    @Setter
     private static String defaultBaseDir = QiuHeConfig.getProfile();
-
-    public static void setDefaultBaseDir(String defaultBaseDir) {
-        FileUploadUtils.defaultBaseDir = defaultBaseDir;
-    }
-
-    public static String getDefaultBaseDir() {
-        return defaultBaseDir;
-    }
 
     /**
      * 以默认配置进行文件上传

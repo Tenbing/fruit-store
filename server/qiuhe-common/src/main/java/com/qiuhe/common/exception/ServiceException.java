@@ -1,10 +1,18 @@
 package com.qiuhe.common.exception;
 
+import lombok.Getter;
+import lombok.Setter;
+import lombok.experimental.Accessors;
+import lombok.NoArgsConstructor;
+
 /**
  * 业务异常
  * 
  * @author Tenbing
  */
+@Getter
+@NoArgsConstructor
+@Accessors(chain = true)
 public final class ServiceException extends RuntimeException {
     private static final long serialVersionUID = 1L;
 
@@ -16,6 +24,8 @@ public final class ServiceException extends RuntimeException {
     /**
      * 错误提示
      */
+    @Getter(onMethod_ = {@Override})
+    @Setter
     private String message;
 
     /**
@@ -23,13 +33,8 @@ public final class ServiceException extends RuntimeException {
      *
      * 和 {@link CommonResult#getDetailMessage()} 一致的设计
      */
+    @Setter
     private String detailMessage;
-
-    /**
-     * 空构造方法，避免反序列化问题
-     */
-    public ServiceException() {
-    }
 
     public ServiceException(String message) {
         this.message = message;
@@ -38,28 +43,5 @@ public final class ServiceException extends RuntimeException {
     public ServiceException(String message, Integer code) {
         this.message = message;
         this.code = code;
-    }
-
-    public String getDetailMessage() {
-        return detailMessage;
-    }
-
-    @Override
-    public String getMessage() {
-        return message;
-    }
-
-    public Integer getCode() {
-        return code;
-    }
-
-    public ServiceException setMessage(String message) {
-        this.message = message;
-        return this;
-    }
-
-    public ServiceException setDetailMessage(String detailMessage) {
-        this.detailMessage = detailMessage;
-        return this;
     }
 }

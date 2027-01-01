@@ -1,10 +1,13 @@
 package com.qiuhe.common.exception.job;
 
+import lombok.Getter;
+
 /**
  * 计划策略异常
  * 
  * @author Tenbing
  */
+@Getter
 public class TaskException extends Exception {
     private static final long serialVersionUID = 1L;
 
@@ -17,10 +20,6 @@ public class TaskException extends Exception {
     public TaskException(String msg, Code code, Exception nestedEx) {
         super(msg, nestedEx);
         this.code = code;
-    }
-
-    public Code getCode() {
-        return code;
     }
 
     public enum Code {

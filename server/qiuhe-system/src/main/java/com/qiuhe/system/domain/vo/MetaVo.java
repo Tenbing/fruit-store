@@ -1,5 +1,9 @@
 package com.qiuhe.system.domain.vo;
 
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
 import com.qiuhe.common.utils.StringUtils;
 
 /**
@@ -7,6 +11,9 @@ import com.qiuhe.common.utils.StringUtils;
  * 
  * @author Tenbing
  */
+@Getter
+@Setter
+@NoArgsConstructor
 public class MetaVo {
     /**
      * 设置该路由在侧边栏和面包屑中展示的名字
@@ -27,9 +34,6 @@ public class MetaVo {
      * 内链地址（http(s)://开头）
      */
     private String link;
-
-    public MetaVo() {
-    }
 
     public MetaVo(String title, String icon) {
         this.title = title;
@@ -55,37 +59,5 @@ public class MetaVo {
         if (StringUtils.ishttp(link)) {
             this.link = link;
         }
-    }
-
-    public boolean isNoCache() {
-        return noCache;
-    }
-
-    public void setNoCache(boolean noCache) {
-        this.noCache = noCache;
-    }
-
-    public String getTitle() {
-        return title;
-    }
-
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getIcon() {
-        return icon;
-    }
-
-    public void setIcon(String icon) {
-        this.icon = icon;
-    }
-
-    public String getLink() {
-        return link;
-    }
-
-    public void setLink(String link) {
-        this.link = link;
     }
 }

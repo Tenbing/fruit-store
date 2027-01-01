@@ -30,7 +30,7 @@ class GeneratorTest {
         }
         VelocityInitializer.initVelocity();
         var context = VelocityUtils.prepareContext(table);
-        var args = new ArrayList<>(List.of("-proc:none", "-encoding", "UTF-8", "-d", dir.toString()));
+        var args = new ArrayList<>(List.of("-processor", "lombok.launch.AnnotationProcessorHider$AnnotationProcessor", "-encoding", "UTF-8", "-d", dir.toString()));
         for (String path : VelocityUtils.getTemplateList(table)) {
             if (!path.endsWith(".java.vm") && !path.endsWith(".xml.vm")) {
                 continue;

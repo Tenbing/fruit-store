@@ -1,5 +1,8 @@
 package com.qiuhe.framework.config.properties;
 
+import lombok.Getter;
+import lombok.Setter;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +32,8 @@ public class PermitAllUrlProperties implements InitializingBean, ApplicationCont
 
     private ApplicationContext applicationContext;
 
+    @Getter
+    @Setter
     private List<String> urls = new ArrayList<>();
 
     public String ASTERISK = "*";
@@ -57,13 +62,5 @@ public class PermitAllUrlProperties implements InitializingBean, ApplicationCont
     @Override
     public void setApplicationContext(ApplicationContext context) throws BeansException {
         this.applicationContext = context;
-    }
-
-    public List<String> getUrls() {
-        return urls;
-    }
-
-    public void setUrls(List<String> urls) {
-        this.urls = urls;
     }
 }
