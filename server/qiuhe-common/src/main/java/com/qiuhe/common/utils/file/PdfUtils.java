@@ -11,7 +11,7 @@ public final class PdfUtils {
     private PdfUtils() {
     }
 
-    /** 提取 PDF 文本层，输入流由调用方关闭。 */
+    /** 提取 PDF 文本层 */
     public static String extractText(InputStream input) throws IOException {
         try (RandomAccessReadBuffer buffer = new RandomAccessReadBuffer(input);
              PDDocument document = Loader.loadPDF(buffer)) {

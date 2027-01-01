@@ -46,6 +46,9 @@ public class BaseController {
         });
     }
 
+    /**
+     * 设置请求分页数据
+     */
     protected <T> Page<T> buildPage() {
         PageDomain request = TableSupport.buildPageRequest();
         Page<T> page = new Page<>(Math.max(1, request.getPageNum()), Math.max(1, request.getPageSize()));
@@ -57,6 +60,9 @@ public class BaseController {
         return page;
     }
 
+    /**
+     * 响应请求分页数据
+     */
     protected TableDataInfo getDataTable(IPage<?> page) {
         TableDataInfo result = new TableDataInfo(page.getRecords(), page.getTotal());
         result.setCode(HttpStatus.SUCCESS);

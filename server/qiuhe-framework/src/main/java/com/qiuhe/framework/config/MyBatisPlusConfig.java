@@ -11,7 +11,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 @Configuration
-public class MyBatisConfig {
+public class MyBatisPlusConfig {
+    /**
+     * MP 分页插件配置
+     * @return MybatisPlusInterceptor
+     */
     @Bean
     public MybatisPlusInterceptor mybatisPlusInterceptor() {
         MybatisPlusInterceptor interceptor = new MybatisPlusInterceptor();
@@ -21,7 +25,10 @@ public class MyBatisConfig {
         return interceptor;
     }
 
-    // 旧接口通过 startPage 发起分页，共享 MP 创建的 SqlSessionFactory。
+    /**
+     * PageHelper 分页插件配置
+     * @return PageInterceptor
+     */
     @Bean
     public PageInterceptor pageInterceptor() {
         Properties properties = new Properties();

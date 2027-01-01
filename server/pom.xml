@@ -42,6 +42,7 @@
     <dependencyManagement>
         <dependencies>
 
+            <!-- PDFBox -->
             <dependency>
                 <groupId>net.logstash.logback</groupId>
                 <artifactId>logstash-logback-encoder</artifactId>
@@ -66,6 +67,7 @@
                 <version>${junit-jupiter.version}</version>
             </dependency>
 
+            <!-- MyBatis Plus -->
             <dependency>
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-jsqlparser</artifactId>
@@ -84,12 +86,14 @@
                 <version>${mybatis-plus.version}</version>
             </dependency>
 
+            <!-- Hutool 工具类 -->
             <dependency>
                 <groupId>cn.hutool</groupId>
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
             </dependency>
 
+            <!-- Lombok -->
             <dependency>
                 <groupId>org.projectlombok</groupId>
                 <artifactId>lombok</artifactId>
