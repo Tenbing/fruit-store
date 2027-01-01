@@ -35,11 +35,18 @@
         <h2.version>2.4.240</h2.version>
         <maven-surefire.version>3.5.4</maven-surefire.version>
         <pdfbox.version>3.0.6</pdfbox.version>
+        <logstash-encoder.version>9.0</logstash-encoder.version>
     </properties>
 
     <!-- 依赖声明 -->
     <dependencyManagement>
         <dependencies>
+
+            <dependency>
+                <groupId>net.logstash.logback</groupId>
+                <artifactId>logstash-logback-encoder</artifactId>
+                <version>${logstash-encoder.version}</version>
+            </dependency>
 
             <dependency>
                 <groupId>org.apache.pdfbox</groupId>

@@ -81,6 +81,15 @@ java -jar server/qiuhe-admin/target/qiuhe-admin.jar
 
 启动后访问[后台服务首页](http://localhost:8080/)查看系统名称和版本。服务端不提供登录页面，客户端通过 `POST /login` 登录。
 
+### 可选的 Logstash 采集
+
+[logback.xml](../server/qiuhe-admin/src/main/resources/logback.xml) 默认只输出控制台和本地文件，可用 `LOG_PATH` 指定日志目录。启用采集时，在启动进程前设置以下环境变量。接收端使用 TCP 和 `json_lines` 编解码器，按行接收带有 `service=qiuhe-admin` 的 JSON 日志。下面的地址用于本机联调。
+
+```powershell
+$env:LOGSTASH_ENABLED = "true"
+$env:LOGSTASH_DESTINATION = "127.0.0.1:5000"
+```
+
 ## Android 客户端
 
 使用 Android Studio 打开 [android](../android/) 目录。[模块清单](../android/settings.gradle.kts)中，`app` 是应用入口，`feature:login` 和 `feature:home` 分别负责登录和首页，`core` 下的模块用于共享 UI、数据、网络、存储和测试代码。
