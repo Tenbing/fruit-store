@@ -13,7 +13,7 @@ FruitStore 是一个面向水果门店的管理系统项目，包含 Java 管理
 
 ## 后台代码从哪里看
 
-后台使用 Maven 管理模块，基于 Spring Boot、Spring Security、JWT、Redis、MyBatis、Druid 和 MySQL。版本及模块清单见 [server/pom.xml](../server/pom.xml)。
+后台使用 Maven 管理模块，基于 Spring Boot、Spring Security、JWT、Redis、MyBatis-Plus、Druid 和 MySQL。版本及模块清单见 [server/pom.xml](../server/pom.xml)。
 
 | 模块 | 主要职责 |
 | --- | --- |
@@ -30,6 +30,15 @@ FruitStore 是一个面向水果门店的管理系统项目，包含 Java 管理
 2. [SysUserController](../server/qiuhe-admin/src/main/java/com/qiuhe/web/controller/system/SysUserController.java)处理分页，调用用户服务。
 3. [SysUserServiceImpl](../server/qiuhe-system/src/main/java/com/qiuhe/system/service/impl/SysUserServiceImpl.java)通过 `selectUserList` 调用 Mapper。
 4. [SysUserMapper.xml](../server/qiuhe-system/src/main/resources/mapper/system/SysUserMapper.xml)定义查询 SQL，结果经服务和控制器以 JSON 格式返回客户端。
+
+### 后端测试与持久层约定
+
+在仓库根目录执行 `mvn -f server/pom.xml test`。测试使用 JUnit 和 H2 的 MySQL 模式，加载实际的 Mapper XML，并编译单表、树表和主子表的生成代码。无需启动本地 MySQL 或 Redis。
+
+- 新生成的列表接口传入 MP 的 `IPage`，导出和树形列表不分页。已有后台接口继续使用 PageHelper 的 `startPage()`。同一查询只使用一种分页方式。
+- 通过 MP 写入继承 `BaseEntity` 的对象时，创建和更新操作分别填充用户名及时间。无登录身份时使用 `system`。原有手写 XML 仍需自行维护审计列。
+- 主表包含映射为 `Integer` 或 `Long` 的 `version` 字段时，生成器启用乐观锁。新增时初始化为 0，修改时须回传读取的版本号。并发更新失败时重新查询后再提交。
+- MP 拦截无条件的 UPDATE 和 DELETE。现有日志清理功能使用 TRUNCATE，不受该插件限制。
 
 ## 本地启动后台
 
