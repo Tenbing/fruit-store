@@ -3,8 +3,6 @@ package com.qiuhe.common.core.controller;
 import java.beans.PropertyEditorSupport;
 import java.util.Date;
 import java.util.List;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.WebDataBinder;
 import org.springframework.web.bind.annotation.InitBinder;
 import com.baomidou.mybatisplus.core.metadata.IPage;
@@ -30,7 +28,6 @@ import com.qiuhe.common.utils.sql.SqlUtil;
  * @author Tenbing
  */
 public class BaseController {
-    protected final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     /**
      * 将前台传递过来的日期格式的字符串，自动转化为Date类型

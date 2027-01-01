@@ -1,7 +1,6 @@
 package com.qiuhe.common.utils.ip;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
 import com.qiuhe.common.config.QiuHeConfig;
@@ -14,8 +13,8 @@ import com.qiuhe.common.utils.http.HttpUtils;
  * 
  * @author Tenbing
  */
+@Slf4j
 public class AddressUtils {
-    private static final Logger log = LoggerFactory.getLogger(AddressUtils.class);
 
     // IP地址查询
     public static final String IP_URL = "https://whois.pconline.com.cn/ipJson.jsp";
