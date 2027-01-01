@@ -68,6 +68,9 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
 #end
     @Override
     public int insert${ClassName}(${ClassName} ${className}) {
+#if($versionColumn)
+        ${className}.setVersion(${versionColumn.javaType}.valueOf(0));
+#end
 #if($table.sub)
         int rows = baseMapper.insert(${className});
         if (rows > 0) {
@@ -90,6 +93,11 @@ public class ${ClassName}ServiceImpl extends ServiceImpl<${ClassName}Mapper, ${C
 #end
     @Override
     public int update${ClassName}(${ClassName} ${className}) {
+#if($versionColumn)
+        if (${className}.getVersion() == null) {
+            throw new com.qiuhe.common.exception.ServiceException("修改时必须提供版本号");
+        }
+#end
         int rows = baseMapper.updateById(${className});
 #if($table.sub)
         if (rows > 0) {

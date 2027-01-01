@@ -9,6 +9,9 @@ import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+#if($versionColumn)
+import com.baomidou.mybatisplus.annotation.Version;
+#end
 import com.qiuhe.common.annotation.Excel;
 #if($table.crud || $table.sub)
 import com.qiuhe.common.core.domain.BaseEntity;
@@ -57,6 +60,9 @@ public class ${ClassName} extends ${Entity} {
     @TableId(value = "$column.columnName", type = IdType.INPUT)
 #end
 #else
+#if($versionColumn && $column.javaField == "version")
+    @Version
+#end
     @TableField("$column.columnName")
 #end
     private $column.javaType $column.javaField;

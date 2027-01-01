@@ -64,6 +64,12 @@ public class VelocityUtils {
         velocityContext.put("importList", getImportList(genTable));
         velocityContext.put("permissionPrefix", getPermissionPrefix(moduleName, businessName));
         velocityContext.put("columns", genTable.getColumns());
+        for (GenTableColumn column : genTable.getColumns()) {
+            if (!column.isPk() && "version".equals(column.getJavaField())
+                    && ("Integer".equals(column.getJavaType()) || "Long".equals(column.getJavaType()))) {
+                velocityContext.put("versionColumn", column);
+            }
+        }
         velocityContext.put("excludedFields", excludedFields(genTable, genTable.isTree()));
         velocityContext.put("table", genTable);
         velocityContext.put("dicts", getDicts(genTable));
