@@ -1,6 +1,8 @@
 package ${packageName}.mapper;
 
 import java.util.List;
+import com.baomidou.mybatisplus.core.metadata.IPage;
+import org.apache.ibatis.annotations.Param;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import ${packageName}.domain.${ClassName};
 
@@ -25,7 +27,7 @@ public interface ${ClassName}Mapper extends BaseMapper<${ClassName}> {
      * @param ${className} ${functionName}
      * @return ${functionName}集合
      */
-    public List<${ClassName}> select${ClassName}List(${ClassName} ${className});
+    public List<${ClassName}> select${ClassName}List(IPage<${ClassName}> page, @Param("filter") ${ClassName} ${className});
 
 #if($table.sub)
 
