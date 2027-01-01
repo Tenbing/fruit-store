@@ -5,6 +5,10 @@ import ${import};
 #end
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.qiuhe.common.annotation.Excel;
 import com.qiuhe.common.core.domain.BaseEntity;
 
@@ -14,6 +18,7 @@ import com.qiuhe.common.core.domain.BaseEntity;
  * @author ${author}
  * @date ${datetime}
  */
+@TableName(value = "${subTableName}", excludeProperty = {#foreach($field in $subExcludedFields)"$field"#if($foreach.hasNext), #end#end})
 public class ${subClassName} extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
@@ -35,6 +40,15 @@ public class ${subClassName} extends BaseEntity {
 #else
     @Excel(name = "${comment}")
 #end
+#end
+#if($column.pk)
+#if($column.increment)
+    @TableId(value = "$column.columnName", type = IdType.AUTO)
+#else
+    @TableId(value = "$column.columnName", type = IdType.INPUT)
+#end
+#else
+    @TableField("$column.columnName")
 #end
     private $column.javaType $column.javaField;
 

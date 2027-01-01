@@ -64,6 +64,7 @@ public class VelocityUtils {
         velocityContext.put("importList", getImportList(genTable));
         velocityContext.put("permissionPrefix", getPermissionPrefix(moduleName, businessName));
         velocityContext.put("columns", genTable.getColumns());
+        velocityContext.put("excludedFields", excludedFields(genTable, genTable.isTree()));
         velocityContext.put("table", genTable);
         velocityContext.put("dicts", getDicts(genTable));
         setExtensionsContext(velocityContext, genTable.getOptions());
@@ -75,6 +76,18 @@ public class VelocityUtils {
             setSubVelocityContext(velocityContext, genTable);
         }
         return velocityContext;
+    }
+
+    // 继承的公共属性只映射到表中实际存在的列。
+    private static List<String> excludedFields(GenTable table, boolean tree) {
+        List<String> fields = new ArrayList<>(List.of(GenConstants.BASE_ENTITY));
+        if (tree) {
+            fields.addAll(List.of(GenConstants.TREE_ENTITY));
+        }
+        for (GenTableColumn column : table.getColumns()) {
+            fields.remove(column.getJavaField());
+        }
+        return fields;
     }
 
     public static void setExtensionsContext(VelocityContext context, String options) {
@@ -117,6 +130,7 @@ public class VelocityUtils {
         String subTableFkClassName = StringUtils.convertToCamelCase(subTableFkName);
 
         context.put("subTable", subTable);
+        context.put("subExcludedFields", excludedFields(subTable, false));
         context.put("subTableName", subTableName);
         context.put("subTableFkName", subTableFkName);
         context.put("subTableFkClassName", subTableFkClassName);
@@ -168,6 +182,7 @@ public class VelocityUtils {
         else if (GenConstants.TPL_SUB.equals(tplCategory)) {
             templates.add(useWebType + "/index.vue.vm");
             templates.add("vm/java/sub-domain.java.vm");
+            templates.add("vm/java/sub-mapper.java.vm");
         }
         if (isView) {
             templates.add(useWebType + "/view.vue.vm");
@@ -199,6 +214,9 @@ public class VelocityUtils {
         }
         if (template.contains("sub-domain.java.vm") && StringUtils.equals(GenConstants.TPL_SUB, genTable.getTplCategory())) {
             fileName = StringUtils.format("{}/domain/{}.java", javaPath, genTable.getSubTable().getClassName());
+        }
+        else if (template.contains("sub-mapper.java.vm")) {
+            fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, genTable.getSubTable().getClassName());
         }
         else if (template.contains("mapper.java.vm")) {
             fileName = StringUtils.format("{}/mapper/{}Mapper.java", javaPath, className);

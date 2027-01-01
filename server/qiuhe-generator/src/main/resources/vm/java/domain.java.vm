@@ -5,6 +5,10 @@ import ${import};
 #end
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import com.baomidou.mybatisplus.annotation.IdType;
+import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableId;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.qiuhe.common.annotation.Excel;
 #if($table.crud || $table.sub)
 import com.qiuhe.common.core.domain.BaseEntity;
@@ -23,6 +27,7 @@ import com.qiuhe.common.core.domain.TreeEntity;
 #elseif($table.tree)
 #set($Entity="TreeEntity")
 #end
+@TableName(value = "${tableName}", excludeProperty = {#foreach($field in $excludedFields)"$field"#if($foreach.hasNext), #end#end})
 public class ${ClassName} extends ${Entity} {
     private static final long serialVersionUID = 1L;
 
@@ -45,12 +50,22 @@ public class ${ClassName} extends ${Entity} {
     @Excel(name = "${comment}")
 #end
 #end
+#if($column.pk)
+#if($column.increment)
+    @TableId(value = "$column.columnName", type = IdType.AUTO)
+#else
+    @TableId(value = "$column.columnName", type = IdType.INPUT)
+#end
+#else
+    @TableField("$column.columnName")
+#end
     private $column.javaType $column.javaField;
 
 #end
 #end
 #if($table.sub)
     /** $table.subTable.functionName信息 */
+    @TableField(exist = false)
     private List<${subClassName}> ${subclassName}List;
 
 #end
