@@ -1,5 +1,7 @@
 package com.qiuhe.web.controller.system;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +29,7 @@ import com.qiuhe.system.service.ISysMenuService;
  * 
  * @author Tenbing
  */
+@Tag(name = "菜单管理")
 @RestController
 @RequestMapping("/system/menu")
 public class SysMenuController extends BaseController {
@@ -37,6 +40,7 @@ public class SysMenuController extends BaseController {
      * 获取菜单列表
      */
     @PreAuthorize("@ss.hasPermi('system:menu:list')")
+    @Operation(summary = "查询菜单列表")
     @GetMapping("/list")
     public AjaxResult list(SysMenu menu) {
         List<SysMenu> menus = menuService.selectMenuList(menu, getUserId());
@@ -47,6 +51,7 @@ public class SysMenuController extends BaseController {
      * 根据菜单编号获取详细信息
      */
     @PreAuthorize("@ss.hasPermi('system:menu:query')")
+    @Operation(summary = "查询菜单详情")
     @GetMapping(value = "/{menuId}")
     public AjaxResult getInfo(@PathVariable Long menuId) {
         return success(menuService.selectMenuById(menuId));
@@ -55,6 +60,7 @@ public class SysMenuController extends BaseController {
     /**
      * 获取菜单下拉树列表
      */
+    @Operation(summary = "查询菜单下拉树")
     @GetMapping("/treeselect")
     public AjaxResult treeselect(SysMenu menu) {
         List<SysMenu> menus = menuService.selectMenuList(menu, getUserId());
@@ -64,6 +70,7 @@ public class SysMenuController extends BaseController {
     /**
      * 加载对应角色菜单列表树
      */
+    @Operation(summary = "查询角色菜单树及选中项")
     @GetMapping(value = "/roleMenuTreeselect/{roleId}")
     public AjaxResult roleMenuTreeselect(@PathVariable("roleId") Long roleId) {
         List<SysMenu> menus = menuService.selectMenuList(getUserId());
@@ -78,6 +85,7 @@ public class SysMenuController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:menu:add')")
     @Log(title = "菜单管理", businessType = BusinessType.INSERT)
+    @Operation(summary = "新增菜单")
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysMenu menu) {
         if (!menuService.checkMenuNameUnique(menu)) {
@@ -98,6 +106,7 @@ public class SysMenuController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:menu:edit')")
     @Log(title = "菜单管理", businessType = BusinessType.UPDATE)
+    @Operation(summary = "修改菜单")
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysMenu menu) {
         if (!menuService.checkMenuNameUnique(menu)) {
@@ -121,6 +130,7 @@ public class SysMenuController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:menu:edit')")
     @Log(title = "保存菜单排序", businessType = BusinessType.UPDATE)
+    @Operation(summary = "保存菜单排序")
     @PutMapping("/updateSort")
     public AjaxResult updateSort(@RequestBody Map<String, String> params) {
         String[] menuIds = params.get("menuIds").split(",");
@@ -134,6 +144,7 @@ public class SysMenuController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:menu:remove')")
     @Log(title = "菜单管理", businessType = BusinessType.DELETE)
+    @Operation(summary = "删除菜单")
     @DeleteMapping("/{menuId}")
     public AjaxResult remove(@PathVariable("menuId") Long menuId) {
         if (menuService.hasChildByMenuId(menuId)) {

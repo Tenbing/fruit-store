@@ -1,5 +1,7 @@
 package com.qiuhe.generator.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.List;
@@ -36,6 +38,7 @@ import com.qiuhe.generator.service.IGenTableService;
  * 
  * @author Tenbing
  */
+@Tag(name = "代码生成")
 @RestController
 @RequestMapping("/tool/gen")
 public class GenController extends BaseController {
@@ -49,6 +52,7 @@ public class GenController extends BaseController {
      * 查询代码生成列表
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:list')")
+    @Operation(summary = "查询已导入的表")
     @GetMapping("/list")
     public TableDataInfo genList(GenTable genTable) {
         startPage();
@@ -60,6 +64,7 @@ public class GenController extends BaseController {
      * 获取代码生成信息
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:query')")
+    @Operation(summary = "查询表配置")
     @GetMapping(value = "/{tableId}")
     public AjaxResult getInfo(@PathVariable Long tableId) {
         GenTable table = genTableService.selectGenTableById(tableId);
@@ -76,6 +81,7 @@ public class GenController extends BaseController {
      * 查询数据库列表
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:list')")
+    @Operation(summary = "查询数据库表")
     @GetMapping("/db/list")
     public TableDataInfo dataList(GenTable genTable) {
         startPage();
@@ -87,6 +93,7 @@ public class GenController extends BaseController {
      * 查询数据表字段列表
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:list')")
+    @Operation(summary = "查询表字段")
     @GetMapping(value = "/column/{tableId}")
     public TableDataInfo columnList(Long tableId) {
         TableDataInfo dataInfo = new TableDataInfo();
@@ -101,6 +108,7 @@ public class GenController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:import')")
     @Log(title = "代码生成", businessType = BusinessType.IMPORT)
+    @Operation(summary = "导入表结构")
     @PostMapping("/importTable")
     public AjaxResult importTableSave(@RequestParam("tables") String tables, @RequestParam("tplWebType") String tplWebType) {
         String[] tableNames = Convert.toStrArray(tables);
@@ -115,6 +123,7 @@ public class GenController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:edit')")
     @Log(title = "代码生成", businessType = BusinessType.UPDATE)
+    @Operation(summary = "保存生成配置")
     @PutMapping
     public AjaxResult editSave(@Validated @RequestBody GenTable genTable) {
         genTableService.validateEdit(genTable);
@@ -127,6 +136,7 @@ public class GenController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:remove')")
     @Log(title = "代码生成", businessType = BusinessType.DELETE)
+    @Operation(summary = "删除生成配置")
     @DeleteMapping("/{tableIds}")
     public AjaxResult remove(@PathVariable Long[] tableIds) {
         genTableService.deleteGenTableByIds(tableIds);
@@ -137,6 +147,7 @@ public class GenController extends BaseController {
      * 预览代码
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:preview')")
+    @Operation(summary = "预览代码")
     @GetMapping("/preview/{tableId}")
     public AjaxResult preview(@PathVariable("tableId") Long tableId) throws IOException {
         Map<String, String> dataMap = genTableService.previewCode(tableId);
@@ -148,6 +159,7 @@ public class GenController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:code')")
     @Log(title = "代码生成", businessType = BusinessType.GENCODE)
+    @Operation(summary = "下载生成代码")
     @GetMapping("/download/{tableName}")
     public void download(HttpServletResponse response, @PathVariable("tableName") String tableName) throws IOException {
         byte[] data = genTableService.downloadCode(tableName);
@@ -159,6 +171,7 @@ public class GenController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:code')")
     @Log(title = "代码生成", businessType = BusinessType.GENCODE)
+    @Operation(summary = "生成代码到指定路径")
     @GetMapping("/genCode/{tableName}")
     public AjaxResult genCode(@PathVariable("tableName") String tableName) {
         if (!GenConfig.isAllowOverwrite()) {
@@ -173,6 +186,7 @@ public class GenController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:edit')")
     @Log(title = "代码生成", businessType = BusinessType.UPDATE)
+    @Operation(summary = "同步数据库表结构")
     @GetMapping("/synchDb/{tableName}")
     public AjaxResult synchDb(@PathVariable("tableName") String tableName) {
         genTableService.synchDb(tableName);
@@ -184,6 +198,7 @@ public class GenController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('tool:gen:code')")
     @Log(title = "代码生成", businessType = BusinessType.GENCODE)
+    @Operation(summary = "批量下载生成代码")
     @GetMapping("/batchGenCode")
     public void batchGenCode(HttpServletResponse response, String tables) throws IOException {
         String[] tableNames = Convert.toStrArray(tables);

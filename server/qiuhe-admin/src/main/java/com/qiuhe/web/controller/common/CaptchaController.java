@@ -1,5 +1,8 @@
 package com.qiuhe.web.controller.common;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
@@ -25,6 +28,7 @@ import com.qiuhe.system.service.ISysConfigService;
  * 
  * @author Tenbing
  */
+@Tag(name = "验证码")
 @RestController
 public class CaptchaController {
     @Resource(name = "captchaProducer")
@@ -41,6 +45,8 @@ public class CaptchaController {
     /**
      * 生成验证码
      */
+    @SecurityRequirements
+    @Operation(summary = "生成验证码")
     @GetMapping("/captchaImage")
     public AjaxResult getCode(HttpServletResponse response) throws IOException {
         AjaxResult ajax = AjaxResult.success();

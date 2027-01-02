@@ -43,6 +43,13 @@ class GeneratorTest {
                 assertTrue(source.contains("#{filter.title}"), source);
                 continue;
             }
+            if (path.endsWith("domain.java.vm")) {
+                assertTrue(source.contains("@Schema(description = "), source);
+            }
+            if (path.endsWith("controller.java.vm")) {
+                assertTrue(source.contains("@Tag(name = "), source);
+                assertTrue(source.contains("@Operation(summary = "), source);
+            }
             if (path.endsWith("/domain.java.vm")) {
                 assertTrue(source.contains("@Version"), source);
                 assertTrue(source.contains("excludeProperty = {\"createBy\""), source);
@@ -72,6 +79,8 @@ class GeneratorTest {
         id.setIsIncrement("1");
         table.setPkColumn(id);
         GenTableColumn title = column("title", "title", "String");
+        title.setColumnComment("名称 \"测试\"\\示例\n说明");
+        title.setIsList("1");
         title.setIsQuery("1");
         title.setQueryType("LIKE");
         table.setColumns(new ArrayList<>(List.of(id, title, column("version", "version", "Integer"))));

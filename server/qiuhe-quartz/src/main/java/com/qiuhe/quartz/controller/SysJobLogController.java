@@ -1,5 +1,7 @@
 package com.qiuhe.quartz.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,6 +26,7 @@ import com.qiuhe.quartz.service.ISysJobLogService;
  * 
  * @author Tenbing
  */
+@Tag(name = "调度日志")
 @RestController
 @RequestMapping("/monitor/jobLog")
 public class SysJobLogController extends BaseController {
@@ -34,6 +37,7 @@ public class SysJobLogController extends BaseController {
      * 查询定时任务调度日志列表
      */
     @PreAuthorize("@ss.hasPermi('monitor:job:list')")
+    @Operation(summary = "查询调度日志")
     @GetMapping("/list")
     public TableDataInfo list(SysJobLog sysJobLog) {
         startPage();
@@ -46,6 +50,7 @@ public class SysJobLogController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('monitor:job:export')")
     @Log(title = "任务调度日志", businessType = BusinessType.EXPORT)
+    @Operation(summary = "导出调度日志")
     @PostMapping("/export")
     public void export(HttpServletResponse response, SysJobLog sysJobLog) {
         List<SysJobLog> list = jobLogService.selectJobLogList(sysJobLog);
@@ -57,6 +62,7 @@ public class SysJobLogController extends BaseController {
      * 根据调度编号获取详细信息
      */
     @PreAuthorize("@ss.hasPermi('monitor:job:query')")
+    @Operation(summary = "查询调度日志详情")
     @GetMapping(value = "/{jobLogId}")
     public AjaxResult getInfo(@PathVariable Long jobLogId) {
         return success(jobLogService.selectJobLogById(jobLogId));
@@ -68,6 +74,7 @@ public class SysJobLogController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('monitor:job:remove')")
     @Log(title = "定时任务调度日志", businessType = BusinessType.DELETE)
+    @Operation(summary = "删除调度日志")
     @DeleteMapping("/{jobLogIds}")
     public AjaxResult remove(@PathVariable Long[] jobLogIds) {
         return toAjax(jobLogService.deleteJobLogByIds(jobLogIds));
@@ -78,6 +85,7 @@ public class SysJobLogController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('monitor:job:remove')")
     @Log(title = "调度日志", businessType = BusinessType.CLEAN)
+    @Operation(summary = "清空调度日志")
     @DeleteMapping("/clean")
     public AjaxResult clean() {
         jobLogService.cleanJobLog();

@@ -19,6 +19,14 @@ import com.qiuhe.generator.domain.GenTableColumn;
  * @author Tenbing
  */
 public class VelocityUtils {
+    public static final class JavaText {
+        // 转义写入 Java 注解的表名和字段注释。
+        public String escape(String value) {
+            return (value == null ? "" : value).replace("\\", "\\\\").replace("\"", "\\\"")
+                    .replace("\r", "\\r").replace("\n", "\\n").replace("*/", "* /");
+        }
+    }
+
     /** 项目空间路径 */
     private static final String PROJECT_PATH = "main/java";
 
@@ -47,6 +55,7 @@ public class VelocityUtils {
         String functionName = genTable.getFunctionName();
 
         VelocityContext velocityContext = new VelocityContext();
+        velocityContext.put("javaText", new JavaText());
         velocityContext.put("tplCategory", genTable.getTplCategory());
         velocityContext.put("tableName", genTable.getTableName());
         velocityContext.put("functionName", StringUtils.isNotEmpty(functionName) ? functionName : "【请填写功能名称】");

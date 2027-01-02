@@ -1,5 +1,7 @@
 package com.qiuhe.web.controller.system;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -31,6 +33,7 @@ import com.qiuhe.system.service.ISysUserService;
  * 
  * @author Tenbing
  */
+@Tag(name = "个人中心")
 @RestController
 @RequestMapping("/system/user/profile")
 public class SysProfileController extends BaseController {
@@ -43,6 +46,7 @@ public class SysProfileController extends BaseController {
     /**
      * 个人信息
      */
+    @Operation(summary = "获取个人资料")
     @GetMapping
     public AjaxResult profile() {
         LoginUser loginUser = getLoginUser();
@@ -57,6 +61,7 @@ public class SysProfileController extends BaseController {
      * 修改用户
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
+    @Operation(summary = "修改个人资料")
     @PutMapping
     public AjaxResult updateProfile(@RequestBody SysUser user) {
         LoginUser loginUser = getLoginUser();
@@ -83,6 +88,7 @@ public class SysProfileController extends BaseController {
      * 重置密码
      */
     @Log(title = "个人信息", businessType = BusinessType.UPDATE)
+    @Operation(summary = "修改登录密码")
     @PutMapping("/updatePwd")
     public AjaxResult updatePwd(@RequestBody Map<String, String> params) {
         String oldPassword = params.get("oldPassword");
@@ -112,6 +118,7 @@ public class SysProfileController extends BaseController {
      * 头像上传
      */
     @Log(title = "用户头像", businessType = BusinessType.UPDATE)
+    @Operation(summary = "上传头像")
     @PostMapping("/avatar")
     public AjaxResult avatar(@RequestParam("avatarfile") MultipartFile file) throws Exception {
         if (!file.isEmpty()) {

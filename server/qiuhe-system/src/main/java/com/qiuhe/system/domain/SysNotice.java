@@ -1,5 +1,7 @@
 package com.qiuhe.system.domain;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import lombok.AccessLevel;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -21,10 +23,12 @@ import com.qiuhe.common.xss.Xss;
  */
 @Data
 @EqualsAndHashCode(callSuper = false)
+@Schema(description = "通知公告")
 public class SysNotice extends BaseEntity {
     private static final long serialVersionUID = 1L;
 
     /** 公告ID */
+    @Schema(description = "公告ID")
     private Long noticeId;
 
     /** 公告标题 */
@@ -33,21 +37,26 @@ public class SysNotice extends BaseEntity {
             @NotBlank(message = "公告标题不能为空"),
             @Size(min = 0, max = 50, message = "公告标题不能超过50个字符")
     })
+    @Schema(description = "公告标题")
     private String noticeTitle;
 
     /** 公告类型（1通知 2公告） */
+    @Schema(description = "公告类型（1通知 2公告）")
     private String noticeType;
 
     /** 公告内容 */
+    @Schema(description = "公告内容")
     private String noticeContent;
 
     /** 公告状态（0正常 1关闭） */
+    @Schema(description = "公告状态（0正常 1关闭）")
     private String status;
 
     /** 是否已读 */
     @JsonProperty("isRead")
     @Getter(AccessLevel.NONE)
     @Setter(AccessLevel.NONE)
+    @Schema(description = "是否已读")
     private boolean isRead;
 
     public boolean getIsRead() {

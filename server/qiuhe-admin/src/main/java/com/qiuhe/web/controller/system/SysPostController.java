@@ -1,5 +1,7 @@
 package com.qiuhe.web.controller.system;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,6 +29,7 @@ import com.qiuhe.system.service.ISysPostService;
  * 
  * @author Tenbing
  */
+@Tag(name = "岗位管理")
 @RestController
 @RequestMapping("/system/post")
 public class SysPostController extends BaseController {
@@ -37,6 +40,7 @@ public class SysPostController extends BaseController {
      * 获取岗位列表
      */
     @PreAuthorize("@ss.hasPermi('system:post:list')")
+    @Operation(summary = "查询岗位列表")
     @GetMapping("/list")
     public TableDataInfo list(SysPost post) {
         startPage();
@@ -46,6 +50,7 @@ public class SysPostController extends BaseController {
     
     @Log(title = "岗位管理", businessType = BusinessType.EXPORT)
     @PreAuthorize("@ss.hasPermi('system:post:export')")
+    @Operation(summary = "导出岗位")
     @PostMapping("/export")
     public void export(HttpServletResponse response, SysPost post) {
         List<SysPost> list = postService.selectPostList(post);
@@ -57,6 +62,7 @@ public class SysPostController extends BaseController {
      * 根据岗位编号获取详细信息
      */
     @PreAuthorize("@ss.hasPermi('system:post:query')")
+    @Operation(summary = "查询岗位详情")
     @GetMapping(value = "/{postId}")
     public AjaxResult getInfo(@PathVariable Long postId) {
         return success(postService.selectPostById(postId));
@@ -67,6 +73,7 @@ public class SysPostController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:post:add')")
     @Log(title = "岗位管理", businessType = BusinessType.INSERT)
+    @Operation(summary = "新增岗位")
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysPost post) {
         if (!postService.checkPostNameUnique(post)) {
@@ -84,6 +91,7 @@ public class SysPostController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:post:edit')")
     @Log(title = "岗位管理", businessType = BusinessType.UPDATE)
+    @Operation(summary = "修改岗位")
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysPost post) {
         if (!postService.checkPostNameUnique(post)) {
@@ -101,6 +109,7 @@ public class SysPostController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:post:remove')")
     @Log(title = "岗位管理", businessType = BusinessType.DELETE)
+    @Operation(summary = "删除岗位")
     @DeleteMapping("/{postIds}")
     public AjaxResult remove(@PathVariable Long[] postIds) {
         return toAjax(postService.deletePostByIds(postIds));
@@ -109,6 +118,7 @@ public class SysPostController extends BaseController {
     /**
      * 获取岗位选择框列表
      */
+    @Operation(summary = "查询岗位选项")
     @GetMapping("/optionselect")
     public AjaxResult optionselect() {
         List<SysPost> posts = postService.selectPostAll();

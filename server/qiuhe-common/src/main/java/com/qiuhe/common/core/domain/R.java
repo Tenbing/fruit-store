@@ -1,5 +1,7 @@
 package com.qiuhe.common.core.domain;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import lombok.Data;
 import lombok.ToString;
 
@@ -13,6 +15,7 @@ import com.qiuhe.common.constant.HttpStatus;
  */
 @Data
 @ToString(onlyExplicitlyIncluded = true)
+@Schema(description = "通用响应")
 public class R<T> implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -22,10 +25,13 @@ public class R<T> implements Serializable {
     /** 失败 */
     public static final int FAIL = HttpStatus.ERROR;
 
+    @Schema(description = "状态码")
     private int code;
 
+    @Schema(description = "提示信息")
     private String msg;
 
+    @Schema(description = "响应数据")
     private T data;
 
     public static <T> R<T> ok() {

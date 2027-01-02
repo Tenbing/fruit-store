@@ -1,5 +1,7 @@
 package com.qiuhe.web.controller.monitor;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
@@ -27,6 +29,7 @@ import com.qiuhe.system.domain.SysCache;
  * 
  * @author Tenbing
  */
+@Tag(name = "缓存监控")
 @RestController
 @RequestMapping("/monitor/cache")
 public class CacheController {
@@ -45,6 +48,7 @@ public class CacheController {
 
     @SuppressWarnings("deprecation")
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
+    @Operation(summary = "查询Redis运行状态")
     @GetMapping()
     public AjaxResult getInfo() throws Exception {
         Properties info = (Properties) redisTemplate.execute((RedisCallback<Object>) connection -> connection.info());
@@ -68,12 +72,14 @@ public class CacheController {
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
+    @Operation(summary = "查询缓存名称")
     @GetMapping("/getNames")
     public AjaxResult cache() {
         return AjaxResult.success(caches);
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
+    @Operation(summary = "查询缓存键列表")
     @GetMapping("/getKeys/{cacheName}")
     public AjaxResult getCacheKeys(@PathVariable String cacheName) {
         Set<String> cacheKeys = redisTemplate.keys(cacheName + "*");
@@ -81,6 +87,7 @@ public class CacheController {
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
+    @Operation(summary = "查询缓存值")
     @GetMapping("/getValue/{cacheName}/{cacheKey}")
     public AjaxResult getCacheValue(@PathVariable String cacheName, @PathVariable String cacheKey) {
         String cacheValue = redisTemplate.opsForValue().get(cacheKey);
@@ -89,6 +96,7 @@ public class CacheController {
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
+    @Operation(summary = "按名称清理缓存")
     @DeleteMapping("/clearCacheName/{cacheName}")
     public AjaxResult clearCacheName(@PathVariable String cacheName) {
         Collection<String> cacheKeys = redisTemplate.keys(cacheName + "*");
@@ -97,6 +105,7 @@ public class CacheController {
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
+    @Operation(summary = "删除指定缓存键")
     @DeleteMapping("/clearCacheKey/{cacheKey}")
     public AjaxResult clearCacheKey(@PathVariable String cacheKey) {
         redisTemplate.delete(cacheKey);
@@ -104,6 +113,7 @@ public class CacheController {
     }
 
     @PreAuthorize("@ss.hasPermi('monitor:cache:list')")
+    @Operation(summary = "清空全部缓存")
     @DeleteMapping("/clearCacheAll")
     public AjaxResult clearCacheAll() {
         Collection<String> cacheKeys = redisTemplate.keys("*");

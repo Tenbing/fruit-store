@@ -46,7 +46,7 @@ token:
   # 令牌密钥，同一环境的所有实例应使用相同的值
   secret: ${TOKEN_SECRET}
 
-# 关闭 OpenAPI 文档和 Swagger 调试页面
+# 关闭 OpenAPI 文档和 Knife4j 调试页面
 springdoc:
   api-docs:
     enabled: false

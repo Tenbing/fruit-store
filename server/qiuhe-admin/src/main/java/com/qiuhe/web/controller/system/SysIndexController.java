@@ -1,5 +1,7 @@
 package com.qiuhe.web.controller.system;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +20,7 @@ import com.qiuhe.system.service.ISysUserService;
  *
  * @author Tenbing
  */
+@Tag(name = "系统首页")
 @RestController
 public class SysIndexController {
     /** 系统基础配置 */
@@ -30,6 +33,7 @@ public class SysIndexController {
     /**
      * 访问首页，提示语
      */
+    @Operation(summary = "获取系统首页提示")
     @RequestMapping("/")
     public String index() {
         return StringUtils.format("欢迎使用{}后台管理框架，当前版本：v{}，请通过前端地址访问。", qiuheConfig.getName(), qiuheConfig.getVersion());
@@ -38,6 +42,7 @@ public class SysIndexController {
     /**
      * 解锁屏幕
      */
+    @Operation(summary = "解锁屏幕")
     @PostMapping("/unlockscreen")
     public AjaxResult unlockScreen(@RequestBody Map<String, String> body) {
         String password = body.get("password");
