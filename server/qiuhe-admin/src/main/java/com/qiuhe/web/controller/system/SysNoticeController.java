@@ -1,5 +1,7 @@
 package com.qiuhe.web.controller.system;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -28,6 +30,7 @@ import com.qiuhe.system.service.ISysNoticeService;
  * 
  * @author Tenbing
  */
+@Tag(name = "通知公告")
 @RestController
 @RequestMapping("/system/notice")
 public class SysNoticeController extends BaseController {
@@ -41,6 +44,7 @@ public class SysNoticeController extends BaseController {
      * 获取通知公告列表
      */
     @PreAuthorize("@ss.hasPermi('system:notice:list')")
+    @Operation(summary = "查询公告列表")
     @GetMapping("/list")
     public TableDataInfo list(SysNotice notice) {
         startPage();
@@ -51,6 +55,7 @@ public class SysNoticeController extends BaseController {
     /**
      * 根据通知公告编号获取详细信息
      */
+    @Operation(summary = "查询公告详情")
     @GetMapping(value = "/{noticeId}")
     public AjaxResult getInfo(@PathVariable Long noticeId) {
         return success(noticeService.selectNoticeById(noticeId));
@@ -61,6 +66,7 @@ public class SysNoticeController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:notice:add')")
     @Log(title = "通知公告", businessType = BusinessType.INSERT)
+    @Operation(summary = "新增公告")
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysNotice notice) {
         notice.setCreateBy(getUsername());
@@ -72,6 +78,7 @@ public class SysNoticeController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:notice:edit')")
     @Log(title = "通知公告", businessType = BusinessType.UPDATE)
+    @Operation(summary = "修改公告")
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysNotice notice) {
         notice.setUpdateBy(getUsername());
@@ -81,6 +88,7 @@ public class SysNoticeController extends BaseController {
     /**
      * 首页顶部公告列表（返回全部正常公告，带当前用户已读标记，最多5条）
      */
+    @Operation(summary = "查询首页公告和未读数量")
     @GetMapping("/listTop")
     @ResponseBody
     public AjaxResult listTop() {
@@ -95,6 +103,7 @@ public class SysNoticeController extends BaseController {
     /**
      * 标记公告已读
      */
+    @Operation(summary = "标记公告已读")
     @PostMapping("/markRead")
     @ResponseBody
     public AjaxResult markRead(Long noticeId) {
@@ -106,6 +115,7 @@ public class SysNoticeController extends BaseController {
     /**
      * 批量标记已读
      */
+    @Operation(summary = "标记全部公告已读")
     @PostMapping("/markReadAll")
     @ResponseBody
     public AjaxResult markReadAll(String ids) {
@@ -119,6 +129,7 @@ public class SysNoticeController extends BaseController {
      * 已读用户列表数据
      */
     @PreAuthorize("@ss.hasPermi('system:notice:list')")
+    @Operation(summary = "查询公告已读用户")
     @GetMapping("/readUsers/list")
     @ResponseBody
     public TableDataInfo readUsersList(Long noticeId, String searchValue) {
@@ -132,6 +143,7 @@ public class SysNoticeController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:notice:remove')")
     @Log(title = "通知公告", businessType = BusinessType.DELETE)
+    @Operation(summary = "删除公告")
     @DeleteMapping("/{noticeIds}")
     public AjaxResult remove(@PathVariable Long[] noticeIds) {
         noticeReadService.deleteByNoticeIds(noticeIds);

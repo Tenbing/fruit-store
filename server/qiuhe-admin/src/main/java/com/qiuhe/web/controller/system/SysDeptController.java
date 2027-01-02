@@ -1,5 +1,7 @@
 package com.qiuhe.web.controller.system;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Map;
 import org.apache.commons.lang3.ArrayUtils;
@@ -28,6 +30,7 @@ import com.qiuhe.system.service.ISysDeptService;
  * 
  * @author Tenbing
  */
+@Tag(name = "部门管理")
 @RestController
 @RequestMapping("/system/dept")
 public class SysDeptController extends BaseController {
@@ -38,6 +41,7 @@ public class SysDeptController extends BaseController {
      * 获取部门列表
      */
     @PreAuthorize("@ss.hasPermi('system:dept:list')")
+    @Operation(summary = "查询部门列表")
     @GetMapping("/list")
     public AjaxResult list(SysDept dept) {
         List<SysDept> depts = deptService.selectDeptList(dept);
@@ -48,6 +52,7 @@ public class SysDeptController extends BaseController {
      * 查询部门列表（排除节点）
      */
     @PreAuthorize("@ss.hasPermi('system:dept:list')")
+    @Operation(summary = "查询部门并排除指定节点及其子部门")
     @GetMapping("/list/exclude/{deptId}")
     public AjaxResult excludeChild(@PathVariable(value = "deptId", required = false) Long deptId) {
         List<SysDept> depts = deptService.selectDeptList(new SysDept());
@@ -59,6 +64,7 @@ public class SysDeptController extends BaseController {
      * 根据部门编号获取详细信息
      */
     @PreAuthorize("@ss.hasPermi('system:dept:query')")
+    @Operation(summary = "查询部门详情")
     @GetMapping(value = "/{deptId}")
     public AjaxResult getInfo(@PathVariable Long deptId) {
         deptService.checkDeptDataScope(deptId);
@@ -70,6 +76,7 @@ public class SysDeptController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:dept:add')")
     @Log(title = "部门管理", businessType = BusinessType.INSERT)
+    @Operation(summary = "新增部门")
     @PostMapping
     public AjaxResult add(@Validated @RequestBody SysDept dept) {
         if (!deptService.checkDeptNameUnique(dept)) {
@@ -85,6 +92,7 @@ public class SysDeptController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:dept:edit')")
     @Log(title = "部门管理", businessType = BusinessType.UPDATE)
+    @Operation(summary = "修改部门")
     @PutMapping
     public AjaxResult edit(@Validated @RequestBody SysDept dept) {
         Long deptId = dept.getDeptId();
@@ -108,6 +116,7 @@ public class SysDeptController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:dept:edit')")
     @Log(title = "保存部门排序", businessType = BusinessType.UPDATE)
+    @Operation(summary = "保存部门排序")
     @PutMapping("/updateSort")
     public AjaxResult updateSort(@RequestBody Map<String, String> params) {
         String[] deptIds = params.get("deptIds").split(",");
@@ -121,6 +130,7 @@ public class SysDeptController extends BaseController {
      */
     @PreAuthorize("@ss.hasPermi('system:dept:remove')")
     @Log(title = "部门管理", businessType = BusinessType.DELETE)
+    @Operation(summary = "删除部门")
     @DeleteMapping("/{deptId}")
     public AjaxResult remove(@PathVariable Long deptId) {
         if (deptService.hasChildByDeptId(deptId)) {

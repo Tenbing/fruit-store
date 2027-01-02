@@ -1,5 +1,7 @@
 package com.qiuhe.web.controller.system;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import java.util.Date;
 import java.util.List;
@@ -30,6 +32,7 @@ import com.qiuhe.system.service.ISysMenuService;
  * 
  * @author Tenbing
  */
+@Tag(name = "登录认证")
 @RestController
 public class SysLoginController {
     @Autowired
@@ -54,6 +57,7 @@ public class SysLoginController {
      * @return 结果
      */
     @SecurityRequirements
+    @Operation(summary = "登录并获取令牌")
     @PostMapping("/login")
     public AjaxResult login(@RequestBody LoginBody loginBody) {
         AjaxResult ajax = AjaxResult.success();
@@ -69,6 +73,7 @@ public class SysLoginController {
      * 
      * @return 用户信息
      */
+    @Operation(summary = "获取当前用户及权限")
     @GetMapping("getInfo")
     public AjaxResult getInfo() {
         LoginUser loginUser = SecurityUtils.getLoginUser();
@@ -96,6 +101,7 @@ public class SysLoginController {
      * 
      * @return 路由信息
      */
+    @Operation(summary = "获取当前用户路由")
     @GetMapping("getRouters")
     public AjaxResult getRouters() {
         Long userId = SecurityUtils.getUserId();
