@@ -108,7 +108,7 @@ class UserEntity {
     @Schema(title = "用户名称")
     private String username;
     
-    @Schema(title = "用户密码")
+    @Schema(description = "用户密码", accessMode = Schema.AccessMode.WRITE_ONLY)
     private String password;
     
     @Schema(title = "用户手机")
