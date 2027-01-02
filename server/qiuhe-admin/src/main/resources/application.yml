@@ -137,18 +137,26 @@ mybatis-plus:
     db-config:
       id-type: auto
 
-# Springdoc配置
+# Knife4j 使用 Springdoc 提供的分组文档
 springdoc:
   api-docs:
     path: /v3/api-docs
-  swagger-ui:
-    path: /swagger-ui.html
-    tags-sorter: alpha
   group-configs:
-    - group: 'default'
-      display-name: '测试模块'
-      paths-to-match: '/**'
-      packages-to-scan: com.qiuhe.web.controller.tool
+    - group: auth
+      display-name: 认证授权
+      paths-to-match: [/login, /register, /captchaImage, /getInfo, /getRouters, /unlockscreen]
+    - group: system
+      display-name: 系统管理
+      paths-to-match: [/system/**]
+    - group: monitor
+      display-name: 系统监控
+      paths-to-match: [/monitor/**]
+    - group: common
+      display-name: 通用接口
+      paths-to-match: [/common/**]
+    - group: tool
+      display-name: 系统工具
+      paths-to-match: [/tool/**, /test/**]
 
 # 防盗链配置
 referer:

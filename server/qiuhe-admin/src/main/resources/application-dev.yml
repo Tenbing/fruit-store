@@ -56,7 +56,7 @@ token:
   # 令牌密钥
   secret: ${TOKEN_SECRET}
 
-# 接口文档与 Swagger 调试页面
+# 接口文档与 Knife4j 调试页面
 springdoc:
   api-docs:
     enabled: true
