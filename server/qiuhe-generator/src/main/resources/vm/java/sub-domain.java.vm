@@ -5,6 +5,7 @@ import ${import};
 #end
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.apache.commons.lang3.builder.ToStringStyle;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import com.baomidou.mybatisplus.annotation.IdType;
@@ -20,6 +21,7 @@ import com.qiuhe.common.core.domain.BaseEntity;
  * @author ${author}
  * @date ${datetime}
  */
+@Schema(description = "${javaText.escape($subTable.functionName)}")
 @Data
 @EqualsAndHashCode(callSuper = false)
 @TableName(value = "${subTableName}", excludeProperty = {#foreach($field in $subExcludedFields)"$field"#if($foreach.hasNext), #end#end})
@@ -28,7 +30,7 @@ public class ${subClassName} extends BaseEntity {
 
 #foreach ($column in $subTable.columns)
 #if(!$table.isSuperColumn($column.javaField))
-    /** $column.columnComment */
+    @Schema(description = "${javaText.escape($column.columnComment)}")
 #if($column.list)
 #set($parentheseIndex=$column.columnComment.indexOf("（"))
 #if($parentheseIndex != -1)
@@ -37,12 +39,12 @@ public class ${subClassName} extends BaseEntity {
 #set($comment=$column.columnComment)
 #end
 #if($parentheseIndex != -1)
-    @Excel(name = "${comment}", readConverterExp = "$column.readConverterExp()")
+    @Excel(name = "${javaText.escape($comment)}", readConverterExp = "$column.readConverterExp()")
 #elseif($column.javaType == 'Date')
     @JsonFormat(pattern = "yyyy-MM-dd")
-    @Excel(name = "${comment}", width = 30, dateFormat = "yyyy-MM-dd")
+    @Excel(name = "${javaText.escape($comment)}", width = 30, dateFormat = "yyyy-MM-dd")
 #else
-    @Excel(name = "${comment}")
+    @Excel(name = "${javaText.escape($comment)}")
 #end
 #end
 #if($column.pk)
