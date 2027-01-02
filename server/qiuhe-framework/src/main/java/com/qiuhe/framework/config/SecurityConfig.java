@@ -29,8 +29,13 @@ import com.qiuhe.framework.security.handle.LogoutSuccessHandlerImpl;
 @Configuration
 public class SecurityConfig {
     private static final String[] DOC_PATHS = {
-        "/doc.html", "/webjars/knife4j/**", "/v3/api-docs", "/v3/api-docs/**", "/v3/api-docs.yaml",
-        "/swagger-ui.html", "/swagger-ui/**"
+            "/doc.html",
+            "/webjars/knife4j/**",
+            "/v3/api-docs",
+            "/v3/api-docs/**",
+            "/v3/api-docs.yaml",
+            "/swagger-ui.html",
+            "/swagger-ui/**"
     };
 
     @Value("${springdoc.api-docs.enabled:false}")

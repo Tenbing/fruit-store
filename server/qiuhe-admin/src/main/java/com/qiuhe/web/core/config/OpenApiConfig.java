@@ -10,6 +10,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/**
+ * OpenAPI 接口配置
+ *
+ * @author Tenbing
+ */
 @Configuration
 @RequiredArgsConstructor
 public class OpenApiConfig {
