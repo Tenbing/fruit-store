@@ -1,5 +1,6 @@
 package com.qiuhe.web.controller.system;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -52,6 +53,7 @@ public class SysLoginController {
      * @param loginBody 登录信息
      * @return 结果
      */
+    @SecurityRequirements
     @PostMapping("/login")
     public AjaxResult login(@RequestBody LoginBody loginBody) {
         AjaxResult ajax = AjaxResult.success();

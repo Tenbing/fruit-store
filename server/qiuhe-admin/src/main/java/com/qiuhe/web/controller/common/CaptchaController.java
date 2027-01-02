@@ -1,5 +1,6 @@
 package com.qiuhe.web.controller.common;
 
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.util.concurrent.TimeUnit;
@@ -41,6 +42,7 @@ public class CaptchaController {
     /**
      * 生成验证码
      */
+    @SecurityRequirements
     @GetMapping("/captchaImage")
     public AjaxResult getCode(HttpServletResponse response) throws IOException {
         AjaxResult ajax = AjaxResult.success();
